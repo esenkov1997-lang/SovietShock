@@ -31,6 +31,7 @@ Transform:
   m_Children:
   - {fileID: 1422877502142922238}
   - {fileID: 5933687733512252951}
+  - {fileID: 8721160033746376666}
   m_Father: {fileID: 8997996947095583982}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &5393215578589016642
@@ -257,6 +258,8 @@ MonoBehaviour:
     m_Bits: 1
   StepDownDistance: 0.3
   LandingMinAirTime: 0.15
+  SlideEnabled: 1
+  SlideDebug: 0
   CinemachineCameraTarget: {fileID: 4135013735270702863}
   TopClamp: 89
   BottomClamp: -89
@@ -1149,4 +1152,70 @@ Transform:
 Transform:
   m_CorrespondingSourceObject: {fileID: 8394226017919678730, guid: c3ea43fa00ac8234fbd53c098bacdac9, type: 3}
   m_PrefabInstance: {fileID: 1440593341333851554}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &2313849238291470691
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 4135013735270702856}
+    m_Modifications:
+    - target: {fileID: 652814635185474860, guid: bf18d68e1561e2a4e96223150d07dd21, type: 3}
+      propertyPath: m_Name
+      value: Flashlight
+      objectReference: {fileID: 0}
+    - target: {fileID: 1983074833561690940, guid: bf18d68e1561e2a4e96223150d07dd21, type: 3}
+      propertyPath: m_Shadows.m_Type
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6420929410100268729, guid: bf18d68e1561e2a4e96223150d07dd21, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6420929410100268729, guid: bf18d68e1561e2a4e96223150d07dd21, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6420929410100268729, guid: bf18d68e1561e2a4e96223150d07dd21, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6420929410100268729, guid: bf18d68e1561e2a4e96223150d07dd21, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6420929410100268729, guid: bf18d68e1561e2a4e96223150d07dd21, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6420929410100268729, guid: bf18d68e1561e2a4e96223150d07dd21, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6420929410100268729, guid: bf18d68e1561e2a4e96223150d07dd21, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6420929410100268729, guid: bf18d68e1561e2a4e96223150d07dd21, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6420929410100268729, guid: bf18d68e1561e2a4e96223150d07dd21, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6420929410100268729, guid: bf18d68e1561e2a4e96223150d07dd21, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: bf18d68e1561e2a4e96223150d07dd21, type: 3}
+--- !u!4 &8721160033746376666 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6420929410100268729, guid: bf18d68e1561e2a4e96223150d07dd21, type: 3}
+  m_PrefabInstance: {fileID: 2313849238291470691}
   m_PrefabAsset: {fileID: 0}

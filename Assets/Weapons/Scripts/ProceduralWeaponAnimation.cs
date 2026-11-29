@@ -117,7 +117,7 @@ namespace Weapons
 		private Vector3 UpdateBob(out Quaternion rotation)
 		{
 			float speed = firstPersonController != null ? firstPersonController.CurrentSpeed : 0f;
-			bool isMoving = firstPersonController != null && firstPersonController.IsGroundedStable && speed > _currentProfile.MinMoveSpeedForBob;
+			bool isMoving = firstPersonController != null && firstPersonController.IsWalkingGrounded && speed > _currentProfile.MinMoveSpeedForBob;
 
 			float stateMultiplier = 1f;
 			if (firstPersonController != null)

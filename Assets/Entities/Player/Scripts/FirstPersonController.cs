@@ -76,6 +76,15 @@ namespace StarterAssets
 			"не замечают. После прыжка полёт засчитывается сразу, без задержки")]
 		public float LandingMinAirTime = 0.15f;
 
+		[Header("Slope Slide")]
+		[Tooltip("Скольжение по поверхностям с компонентом Movement.SlideSurface (как скользить — в его ассете настроек). " +
+			"Выключи, чтобы игрок ходил по таким поверхностям как по обычному полу")]
+		public bool SlideEnabled = true;
+		[Tooltip("Отладка: писать в консоль, на чём стоит игрок (объект, угол склона, есть ли SlideSurface) при каждой смене " +
+			"опоры или начала/конца скольжения. В сцене (капсула выделена) луч нормали опоры: зелёный — скользит, жёлтый — " +
+			"поверхность скользкая, но положе Min Angle, серый — обычный пол")]
+		public bool SlideDebug;
+
 		[Header("Cinemachine")]
 		[Tooltip("The follow target set in the Cinemachine Virtual Camera that the camera will follow")]
 		public GameObject CinemachineCameraTarget;
@@ -122,7 +131,13 @@ namespace StarterAssets
 		// true only when sprint is actually in effect on movement speed — Move()'s targetSpeed ternary
 		// already gives crouch priority over sprint, so this must exclude crouch too, or a consumer
 		// (e.g. CameraHeadBob) would see "sprinting" while the character is actually moving at CrouchSpeed
-		public bool IsSprinting => !_isCrouching && !SprintBlocked && Grounded && _input.sprint && _input.move.y > 0.1f;
+		public bool IsSprinting => !_isCrouching && !SprintBlocked && !_isSliding && Grounded && _input.sprint && _input.move.y > 0.1f;
+		// игрок скользит по склону (Movement.SlideSurface): на земле, но не идёт — шаги, покачивание камеры и оружия
+		// в это время молчат. CurrentSlide — настройки поверхности, по которой скользит (null, если не скользит)
+		public bool IsSliding => _isSliding;
+		public Movement.SlideSurfaceSettings CurrentSlide => _isSliding ? _slideSettings : null;
+		// "идёт ногами": на земле для эффектов и не скользит — для шагов, покачивания, шума шагов
+		public bool IsWalkingGrounded => IsGroundedStable && !_isSliding;
 		// бег запрещён (например, пока игрок лечится — Player.PlayerHealing): ходить можно, Shift игнорируется
 		public bool SprintBlocked;
 		// true for exactly the one Update() where the character touches down after a REAL flight — a jump, or at least
@@ -213,6 +228,8 @@ namespace StarterAssets
 			JustLanded = false;
 			_airTime = 0f;
 			_airborneFromJump = false;
+			_isSliding = false;
+			_slideExitTimer = 0f;
 		}
 
 		// base local position (X/Z from the original prefab setup, Y adjusted for crouch) — set at Start
@@ -227,6 +244,25 @@ namespace StarterAssets
 		// when pressing diagonally into it
 		private bool _touchingWall;
 		private Vector3 _wallNormal;
+
+		// скольжение по склону — см. UpdateSlide. _slideSettings остаётся от последнего склона и после схода с него:
+		// по нему считается инерция выхода (_slideExitTimer)
+		private bool _isSliding;
+		private Movement.SlideSurfaceSettings _slideSettings;
+		private Vector3 _slideNormal;
+		private float _slideExitTimer;
+
+		// опора под ногами из контактов CharacterController за прошлое движение (OnControllerColliderHit) — самая
+		// нижняя точка касания. Берётся оттуда, а не отдельной пробой: см. SlopeSlide.GetFaceNormal
+		private bool _hasGroundContact;
+		private Collider _groundContactCollider;
+		private Vector3 _groundContactPoint;
+		private Vector3 _groundContactNormal;
+		// пока идёт движение (MoveController), контакты собираются в эти поля, а в конце переносятся в _groundContact*
+		private bool _collectingGround;
+		private Collider _collectCollider;
+		private Vector3 _collectPoint;
+		private Vector3 _collectNormal;
 
 #if ENABLE_INPUT_SYSTEM
 		private PlayerInput _playerInput;
@@ -491,12 +527,32 @@ namespace StarterAssets
 
 			Vector3 wishVelocity = inputDirection * (targetSpeed * inputMagnitude);
 
+			UpdateSlide();
+			LogSlideState();
+			if (_isSliding)
+			{
+				// на скользкой поверхности скоростью управляет склон, а не ходьба: клавиши только рулят и тормозят
+				_horizontalVelocity = Movement.SlopeSlide.Step(_horizontalVelocity, _slideNormal, inputDirection * inputMagnitude,
+					_slideSettings, Gravity, Time.deltaTime);
+				_horizontalAcceleration = Vector3.zero;
+				_slideExitTimer = _slideSettings.ExitMomentumTime;
+				MoveController(Movement.SlopeSlide.PlaneVerticalSpeed(_horizontalVelocity, _slideNormal));
+				return;
+			}
+
 			// Скорость меняется по S-кривой (SmoothDamp — критически задемпфированная пружина): ускорение нарастает с нуля
 			// и плавно спадает у цели. Раньше было линейно (MoveTowards): ускорение сразу полное при нажатии и сразу ноль
 			// при наборе скорости — острые углы, которые камера и оружие ощущали как рывок на старте и остановке.
 			// Разгон — AccelerationTime, торможение — DecelerationTime; в воздухе оба медленнее в 1/AirControl раз, чтобы
 			// прыжок сохранял разгон, а не управлялся как на земле
 			float smoothTime = wishVelocity.sqrMagnitude > _horizontalVelocity.sqrMagnitude ? AccelerationTime : DecelerationTime;
+			// сразу после схода со склона — инерция: скорость гасится медленнее, игрок по инерции проезжает дальше
+			if (_slideExitTimer > 0f)
+			{
+				_slideExitTimer -= Time.deltaTime;
+				if (_slideSettings != null && wishVelocity.sqrMagnitude <= _horizontalVelocity.sqrMagnitude)
+					smoothTime = Mathf.Max(smoothTime, _slideSettings.ExitDecelerationTime);
+			}
 			if (!Grounded) smoothTime = AirControl > 0f ? smoothTime / AirControl : float.PositiveInfinity;
 
 			if (!float.IsPositiveInfinity(smoothTime))
@@ -505,6 +561,13 @@ namespace StarterAssets
 					Mathf.Max(smoothTime, 0.0001f));
 			}
 
+			MoveController(0f);
+		}
+
+		// сам сдвиг контроллера + прилипание к земле (и для ходьбы, и для скольжения). extraVerticalSpeed — добавка
+		// к вертикали (скольжение ведёт горизонтальную скорость по плоскости склона)
+		private void MoveController(float extraVerticalSpeed)
+		{
 			// sliding along the wall instead of stalling: only redirect when actually moving into it
 			// (dot < 0), otherwise a wall grazed earlier would keep deflecting velocity away from it.
 			// Projecting the persisted velocity itself (not just this frame's displacement) keeps next
@@ -518,7 +581,11 @@ namespace StarterAssets
 			}
 			_touchingWall = false; // re-set by OnControllerColliderHit below if still against a wall this move
 
-			_controller.Move(_horizontalVelocity * Time.deltaTime + new Vector3(0.0f, _verticalVelocity, 0.0f) * Time.deltaTime);
+			// контакты с опорой этого движения (включая прилипание к земле) — для скольжения в следующем кадре
+			_collectingGround = false;
+			_collectCollider = null;
+
+			_controller.Move(_horizontalVelocity * Time.deltaTime + new Vector3(0.0f, _verticalVelocity + extraVerticalSpeed, 0.0f) * Time.deltaTime);
 
 			// Grounded here still reflects the check from earlier this Update (before this Move ran) — only
 			// snap while we were already on the ground and aren't actively rising from a jump; a real fall
@@ -526,6 +593,54 @@ namespace StarterAssets
 			// и в первые мгновения после потери земли (край высокой ступени), но не после прыжка — прыжок не "приклеиваем"
 			bool nearlyGrounded = Grounded || _airTime < LandingMinAirTime;
 			if (nearlyGrounded && !_airborneFromJump && _verticalVelocity <= 0f) SnapToGround();
+
+			_hasGroundContact = _collectCollider != null;
+			_groundContactCollider = _collectCollider;
+			_groundContactPoint = _collectPoint;
+			_groundContactNormal = _collectNormal;
+		}
+
+		// Скользит ли игрок в этом кадре: стоит на земле (не в прыжке), опора из контактов прошлого движения помечена
+		// SlideSurface, и наклон её грани не меньше MinAngle
+		private void UpdateSlide()
+		{
+			_isSliding = false;
+			if (!SlideEnabled || !Grounded || _airborneFromJump || _verticalVelocity > 0f) return;
+			if (!_hasGroundContact || _groundContactCollider == null) return;
+			if ((GroundLayers.value & (1 << _groundContactCollider.gameObject.layer)) == 0) return;
+
+			Vector3 normal = Movement.SlopeSlide.GetFaceNormal(_groundContactCollider, _groundContactPoint, _groundContactNormal);
+			_debugGroundNormal = normal;
+			Movement.SlideSurfaceSettings settings = Movement.SlopeSlide.GetActiveSettings(_groundContactCollider, normal);
+			if (settings == null) return;
+
+			_isSliding = true;
+			_slideSettings = settings;
+			_slideNormal = normal;
+		}
+
+		private Collider _debugLastCollider;
+		private bool _debugLastSliding;
+		private Vector3 _debugGroundNormal = Vector3.up;
+
+		private void LogSlideState()
+		{
+			if (!SlideDebug) return;
+			Collider ground = _hasGroundContact ? _groundContactCollider : null;
+			if (ground == _debugLastCollider && _isSliding == _debugLastSliding) return;
+			_debugLastCollider = ground;
+			_debugLastSliding = _isSliding;
+
+			if (ground == null)
+			{
+				Debug.Log($"[Slide] нет опоры (Grounded={Grounded})", this);
+				return;
+			}
+			Movement.SlideSurfaceSettings marked = Movement.SlideSurface.Find(ground);
+			float angle = Vector3.Angle(_debugGroundNormal, Vector3.up);
+			string surface = marked != null ? $"SlideSurface '{marked.name}', Min Angle {marked.MinAngle:0}" : "без SlideSurface";
+			Debug.Log($"[Slide] опора '{ground.name}' (слой {LayerMask.LayerToName(ground.gameObject.layer)}), угол {angle:0.0}°, " +
+				$"{surface} → скольжение {(_isSliding ? "ДА" : "нет")}", ground);
 		}
 
 		// Stair/slope descent assist (industry-standard "step down" snap — see StepDownDistance tooltip):
@@ -567,6 +682,17 @@ namespace StarterAssets
 				_touchingWall = true;
 				_wallNormal = hit.normal;
 			}
+			else if (hit.normal.y > 0f && !hit.collider.isTrigger)
+			{
+				// опора (пол/склон): за движение может быть несколько касаний — берём самое нижнее, на нём и стоим
+				if (!_collectingGround || hit.point.y < _collectPoint.y)
+				{
+					_collectingGround = true;
+					_collectCollider = hit.collider;
+					_collectPoint = hit.point;
+					_collectNormal = hit.normal;
+				}
+			}
 		}
 
 		private void JumpAndGravity()
@@ -583,7 +709,9 @@ namespace StarterAssets
 				}
 
 				// Jump (disabled while crouched)
-				if (_input.jump && !_isCrouching && _jumpTimeoutDelta <= 0.0f)
+				// со скользкого склона — только если его настройки разрешают (_isSliding ещё с прошлого кадра)
+				bool slideBlocksJump = _isSliding && _slideSettings != null && !_slideSettings.AllowJump;
+				if (_input.jump && !_isCrouching && !slideBlocksJump && _jumpTimeoutDelta <= 0.0f)
 				{
 					// the square root of H * -2 * G = how much velocity needed to reach desired height
 					_verticalVelocity = Mathf.Sqrt(JumpHeight * -2f * Gravity);
@@ -636,6 +764,15 @@ namespace StarterAssets
 
 			// when selected, draw a gizmo in the position of, and matching radius of, the grounded collider
 			Gizmos.DrawSphere(new Vector3(transform.position.x, transform.position.y - GroundedOffset, transform.position.z), GroundedRadius);
+
+			// опора для скольжения (только в игре): нормаль грани под ногами
+			if (Application.isPlaying && _hasGroundContact && _groundContactCollider != null)
+			{
+				Movement.SlideSurfaceSettings marked = Movement.SlideSurface.Find(_groundContactCollider);
+				Gizmos.color = _isSliding ? Color.green : (marked != null ? Color.yellow : Color.gray);
+				Gizmos.DrawRay(_groundContactPoint, _debugGroundNormal);
+				Gizmos.DrawWireSphere(_groundContactPoint, 0.05f);
+			}
 		}
 	}
 }

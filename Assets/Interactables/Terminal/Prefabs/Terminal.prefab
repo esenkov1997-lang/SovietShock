@@ -296,43 +296,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 638eaa12a4892d949aace431da972e58, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  navigate:
-    clips:
-    - {fileID: 8300000, guid: 60ba0d72e381ffd41b522bd69f5ef159, type: 3}
-    volume: 1
-    pitchRange: {x: 0.93, y: 1.07}
-  confirm:
-    clips:
-    - {fileID: 8300000, guid: 60ba0d72e381ffd41b522bd69f5ef159, type: 3}
-    volume: 1
-    pitchRange: {x: 0.95, y: 1.05}
-  back:
-    clips:
-    - {fileID: 8300000, guid: 60ba0d72e381ffd41b522bd69f5ef159, type: 3}
-    volume: 1
-    pitchRange: {x: 0.95, y: 1.05}
-  enter:
-    clips: []
-    volume: 1
-    pitchRange: {x: 0.98, y: 1.02}
-  exit:
-    clips: []
-    volume: 1
-    pitchRange: {x: 0.98, y: 1.02}
-  typing:
-    clips:
-    - {fileID: 8300000, guid: 60ba0d72e381ffd41b522bd69f5ef159, type: 3}
-    volume: 1
-    pitchRange: {x: 0.9, y: 1.1}
-  accessGranted:
-    clips: []
-    volume: 1
-    pitchRange: {x: 1, y: 1}
-  accessDenied:
-    clips:
-    - {fileID: 8300000, guid: 75e733d88126a114e97edf7669d64482, type: 3}
-    volume: 1
-    pitchRange: {x: 0.97, y: 1.03}
+  sounds: {fileID: 11400000, guid: acb4460003b84ffd859e174abbc518f4, type: 2}
   voices: 4
 --- !u!1 &5706528140459984594
 GameObject:

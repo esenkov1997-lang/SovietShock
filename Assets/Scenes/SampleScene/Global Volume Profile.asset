@@ -1,5 +1,33 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-8401375987235611355
+MonoBehaviour:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 66f335fb1ffd8684294ad653bf1c7564, type: 3}
+  m_Name: ColorAdjustments
+  m_EditorClassIdentifier: 
+  active: 1
+  postExposure:
+    m_OverrideState: 0
+    m_Value: 0.1
+  contrast:
+    m_OverrideState: 0
+    m_Value: 30
+  colorFilter:
+    m_OverrideState: 1
+    m_Value: {r: 0.8915094, g: 1, b: 0.9442964, a: 1}
+  hueShift:
+    m_OverrideState: 0
+    m_Value: 22
+  saturation:
+    m_OverrideState: 0
+    m_Value: -28.5
 --- !u!114 &-7105388082781592791
 MonoBehaviour:
   m_ObjectHideFlags: 3
@@ -84,13 +112,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5485954d14dfb9a4c8ead8edb0ded5b1, type: 3}
   m_Name: LiftGammaGain
   m_EditorClassIdentifier: 
-  active: 1
+  active: 0
   lift:
     m_OverrideState: 0
-    m_Value: {x: 1, y: 1, z: 1, w: -0.013559322}
+    m_Value: {x: 0.9592385, y: 1, z: 0.9891674, w: -0.013559322}
   gamma:
     m_OverrideState: 1
-    m_Value: {x: 0.94330704, y: 1, z: 0.9896835, w: -0.17216653}
+    m_Value: {x: 0.92829525, y: 1, z: 0.942037, w: -0.0050714007}
   gain:
     m_OverrideState: 0
     m_Value: {x: 0.9229708, y: 1, z: 0.9340879, w: 0.013559319}
@@ -111,6 +139,48 @@ MonoBehaviour:
   - {fileID: 6286497014184566844}
   - {fileID: -7105388082781592791}
   - {fileID: -3088252205770419037}
+  - {fileID: 1261429072923208251}
+  - {fileID: -8401375987235611355}
+--- !u!114 &1261429072923208251
+MonoBehaviour:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 97c23e3b12dc18c42a140437e53d3951, type: 3}
+  m_Name: Tonemapping
+  m_EditorClassIdentifier: 
+  active: 1
+  mode:
+    m_OverrideState: 1
+    m_Value: 2
+  neutralHDRRangeReductionMode:
+    m_OverrideState: 0
+    m_Value: 2
+  acesPreset:
+    m_OverrideState: 0
+    m_Value: 3
+  hueShiftAmount:
+    m_OverrideState: 0
+    m_Value: 0
+  detectPaperWhite:
+    m_OverrideState: 0
+    m_Value: 0
+  paperWhite:
+    m_OverrideState: 0
+    m_Value: 300
+  detectBrightnessLimits:
+    m_OverrideState: 0
+    m_Value: 1
+  minNits:
+    m_OverrideState: 0
+    m_Value: 0.005
+  maxNits:
+    m_OverrideState: 0
+    m_Value: 1000
 --- !u!114 &6286497014184566844
 MonoBehaviour:
   m_ObjectHideFlags: 3

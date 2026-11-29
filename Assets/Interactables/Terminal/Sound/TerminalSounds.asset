@@ -1,0 +1,75 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fabb44dde5244c1b816af967f1dd4ac2, type: 3}
+  m_Name: TerminalSounds
+  m_EditorClassIdentifier: 
+  navigate:
+    clips:
+    - {fileID: 8300000, guid: 161bc654729788741bf0a40eacf46886, type: 3}
+    - {fileID: 8300000, guid: af23ff013af98974db5ad196c5e580a7, type: 3}
+    - {fileID: 8300000, guid: 32e1982f5a8fb784bbc173e57ae06070, type: 3}
+    - {fileID: 8300000, guid: 626f13f367ee2d34e9cf247b168e05fa, type: 3}
+    - {fileID: 8300000, guid: 5fe0479d9eace7a4c9d1ac7fc41ef4f1, type: 3}
+    - {fileID: 8300000, guid: 1d616e27b34410e498406e0ed89449a5, type: 3}
+    - {fileID: 8300000, guid: ee2e49746e3d80f44a8fb47e1f50a8e9, type: 3}
+    volume: 1
+    pitchRange: {x: 0.93, y: 1.07}
+  confirm:
+    clips:
+    - {fileID: 8300000, guid: 161bc654729788741bf0a40eacf46886, type: 3}
+    - {fileID: 8300000, guid: af23ff013af98974db5ad196c5e580a7, type: 3}
+    - {fileID: 8300000, guid: 32e1982f5a8fb784bbc173e57ae06070, type: 3}
+    - {fileID: 8300000, guid: 626f13f367ee2d34e9cf247b168e05fa, type: 3}
+    - {fileID: 8300000, guid: 5fe0479d9eace7a4c9d1ac7fc41ef4f1, type: 3}
+    - {fileID: 8300000, guid: 1d616e27b34410e498406e0ed89449a5, type: 3}
+    - {fileID: 8300000, guid: ee2e49746e3d80f44a8fb47e1f50a8e9, type: 3}
+    volume: 1
+    pitchRange: {x: 0.95, y: 1.05}
+  back:
+    clips:
+    - {fileID: 8300000, guid: 161bc654729788741bf0a40eacf46886, type: 3}
+    - {fileID: 8300000, guid: af23ff013af98974db5ad196c5e580a7, type: 3}
+    - {fileID: 8300000, guid: 32e1982f5a8fb784bbc173e57ae06070, type: 3}
+    - {fileID: 8300000, guid: 626f13f367ee2d34e9cf247b168e05fa, type: 3}
+    - {fileID: 8300000, guid: 5fe0479d9eace7a4c9d1ac7fc41ef4f1, type: 3}
+    - {fileID: 8300000, guid: 1d616e27b34410e498406e0ed89449a5, type: 3}
+    - {fileID: 8300000, guid: ee2e49746e3d80f44a8fb47e1f50a8e9, type: 3}
+    volume: 1
+    pitchRange: {x: 0.95, y: 1.05}
+  enter:
+    clips: []
+    volume: 1
+    pitchRange: {x: 0.98, y: 1.02}
+  exit:
+    clips: []
+    volume: 1
+    pitchRange: {x: 0.98, y: 1.02}
+  typing:
+    clips:
+    - {fileID: 8300000, guid: 161bc654729788741bf0a40eacf46886, type: 3}
+    - {fileID: 8300000, guid: af23ff013af98974db5ad196c5e580a7, type: 3}
+    - {fileID: 8300000, guid: 32e1982f5a8fb784bbc173e57ae06070, type: 3}
+    - {fileID: 8300000, guid: 626f13f367ee2d34e9cf247b168e05fa, type: 3}
+    - {fileID: 8300000, guid: 5fe0479d9eace7a4c9d1ac7fc41ef4f1, type: 3}
+    - {fileID: 8300000, guid: 1d616e27b34410e498406e0ed89449a5, type: 3}
+    - {fileID: 8300000, guid: ee2e49746e3d80f44a8fb47e1f50a8e9, type: 3}
+    volume: 1
+    pitchRange: {x: 0.9, y: 1.1}
+  accessGranted:
+    clips: []
+    volume: 1
+    pitchRange: {x: 1, y: 1}
+  accessDenied:
+    clips:
+    - {fileID: 8300000, guid: 75e733d88126a114e97edf7669d64482, type: 3}
+    volume: 1
+    pitchRange: {x: 0.97, y: 1.03}

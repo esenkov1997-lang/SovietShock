@@ -99,7 +99,9 @@ namespace HUD
 
 			ReleaseTexture();
 			// sRGB: UI рисуется в гамма-пространстве, а шейдер читает уже линейные цвета — как у основной картинки
-			_texture = new RenderTexture(width, height, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB)
+			// буфер глубины самому HUD не нужен, но URP (Render Graph) требует его у любой текстуры, в которую рисует
+			// камера, — без него каждый кадр предупреждение "the output Render Texture must have a depth buffer"
+			_texture = new RenderTexture(width, height, 16, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB)
 			{
 				name = "SignalHUD"
 			};
