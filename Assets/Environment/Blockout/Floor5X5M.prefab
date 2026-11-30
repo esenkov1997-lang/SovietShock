@@ -164,53 +164,53 @@ MonoBehaviour:
   - m_Vertices: 0b0000000e00000012000000
   m_SharedTextures: []
   m_Positions:
-  - {x: 0, y: -0.5, z: 5}
-  - {x: 6, y: -0.5, z: 5}
-  - {x: 0, y: 0, z: 5}
-  - {x: 6, y: 0, z: 5}
-  - {x: 6, y: -0.5, z: 5}
+  - {x: 0, y: -0.5, z: 4}
+  - {x: 6, y: -0.5, z: 4}
+  - {x: 0, y: 0, z: 4}
+  - {x: 6, y: 0, z: 4}
+  - {x: 6, y: -0.5, z: 4}
   - {x: 6, y: -0.5, z: 0}
-  - {x: 6, y: 0, z: 5}
+  - {x: 6, y: 0, z: 4}
   - {x: 6, y: 0, z: 0}
   - {x: 6, y: -0.5, z: 0}
   - {x: 0, y: -0.5, z: 0}
   - {x: 6, y: 0, z: 0}
   - {x: 0, y: 0, z: 0}
   - {x: 0, y: -0.5, z: 0}
-  - {x: 0, y: -0.5, z: 5}
+  - {x: 0, y: -0.5, z: 4}
   - {x: 0, y: 0, z: 0}
-  - {x: 0, y: 0, z: 5}
-  - {x: 0, y: 0, z: 5}
-  - {x: 6, y: 0, z: 5}
+  - {x: 0, y: 0, z: 4}
+  - {x: 0, y: 0, z: 4}
+  - {x: 6, y: 0, z: 4}
   - {x: 0, y: 0, z: 0}
   - {x: 6, y: 0, z: 0}
   - {x: 0, y: -0.5, z: 0}
   - {x: 6, y: -0.5, z: 0}
-  - {x: 0, y: -0.5, z: 5}
-  - {x: 6, y: -0.5, z: 5}
+  - {x: 0, y: -0.5, z: 4}
+  - {x: 6, y: -0.5, z: 4}
   m_Textures0:
   - {x: 6, y: 0.5}
   - {x: 0, y: 0.5}
   - {x: 6, y: 1}
   - {x: 0, y: 1}
-  - {x: 5, y: 0.5}
+  - {x: 4, y: 0.5}
   - {x: 0, y: 0.5}
-  - {x: 5, y: 1}
+  - {x: 4, y: 1}
   - {x: 0, y: 1}
   - {x: 6, y: 0.5}
   - {x: 0, y: 0.5}
   - {x: 6, y: 1}
   - {x: 0, y: 1}
-  - {x: 5, y: 0.5}
+  - {x: 4, y: 0.5}
   - {x: 0, y: 0.5}
-  - {x: 5, y: 1}
+  - {x: 4, y: 1}
   - {x: 0, y: 1}
   - {x: 0, y: 1}
   - {x: 6, y: 1}
-  - {x: 0, y: -4}
-  - {x: 6, y: -4}
-  - {x: 6, y: -4}
-  - {x: 0, y: -4}
+  - {x: 0, y: -3}
+  - {x: 6, y: -3}
+  - {x: 6, y: -3}
+  - {x: 0, y: -3}
   - {x: 6, y: 1}
   - {x: 0, y: 1}
   m_Textures2: []
@@ -273,19 +273,19 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 0}
-  m_VersionIndex: 145
+  m_VersionIndex: 253
   m_IsSelectable: 1
-  m_SelectedFaces: 01000000
+  m_SelectedFaces: 00000000
   m_SelectedEdges:
-  - a: 4
-    b: 5
-  - a: 6
-    b: 4
-  - a: 5
-    b: 7
-  - a: 7
-    b: 6
-  m_SelectedVertices: 04000000050000000600000007000000
+  - a: 0
+    b: 1
+  - a: 2
+    b: 0
+  - a: 1
+    b: 3
+  - a: 3
+    b: 2
+  m_SelectedVertices: 00000000010000000200000003000000
 --- !u!114 &3456444235880452787
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -346,7 +346,7 @@ MeshRenderer:
   m_IgnoreNormalsForChartDetection: 0
   m_ImportantGI: 0
   m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 3
+  m_SelectedEditorRenderState: 2
   m_MinimumChartSize: 4
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89

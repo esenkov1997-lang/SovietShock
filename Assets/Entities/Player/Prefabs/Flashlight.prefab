@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 7864251231429505679}
   - component: {fileID: -6148632539996313823}
   - component: {fileID: -6031994663939986309}
+  - component: {fileID: 3999714436233769129}
   m_Layer: 0
   m_Name: Flashlight
   m_TagString: Untagged
@@ -325,3 +326,19 @@ MonoBehaviour:
   switchOnClip: {fileID: 8300000, guid: 3eab95774fe317a489c29e1075d3d6a2, type: 3}
   switchOffClip: {fileID: 8300000, guid: 3eab95774fe317a489c29e1075d3d6a2, type: 3}
   clipVolume: 1
+--- !u!114 &3999714436233769129
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 652814635185474860}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 35dd796a8f069864b983eb1722913315, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  profile: {fileID: 11400000, guid: 5f46068c0dbf2814ca3be748c10400e4, type: 2}
+  input: {fileID: 0}
+  firstPersonController: {fileID: 0}
+  weaponController: {fileID: 0}

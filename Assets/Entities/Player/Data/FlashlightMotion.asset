@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c4824d8cafaa9bb46bbbc643024305c4, type: 3}
+  m_Name: FlashlightMotion
+  m_EditorClassIdentifier: 
+  swayPositionAmount: 0.02
+  maxSwayPositionOffset: 0.06
+  swayRotationAmount: 1.43
+  maxSwayRotationAngle: 10
+  swaySmoothing: 8
+  bobFrequency: 1.8
+  bobAmplitude: {x: 0.015, y: 0.03}
+  bobRollAmount: 1.5
+  bobPitchAmount: 1.2
+  bobBlendSpeed: 6
+  minMoveSpeedForBob: 0.2
+  sprintMultiplier: 1.6
+  crouchMultiplier: 0.5
+  aimMultiplier: 0.25
+  bobStateSmoothing: 6
+  positionSpringStiffness: 200
+  positionSpringDamping: 18
+  rotationSpringStiffness: 40
+  rotationSpringDamping: 9
+  impulseToRotationCoupling: 80
+  landingImpulseMultiplier: 0.05
+  jumpImpulseStrength: 0.18
+  maxImpulseStrength: 0.6
+  inertiaPitchPerAcceleration: 0.15
+  inertiaRollPerAcceleration: 0.12
+  inertiaPositionPerAcceleration: 0.001
+  inertiaMaxAcceleration: 30
+  inertiaVerticalPitchPerAcceleration: 0.1
+  inertiaVerticalPositionPerAcceleration: 0.001
+  inertiaInputSmoothing: 8
+  inertiaStiffness: 90
+  inertiaDamping: 9
+  inertiaRotationStiffness: 40
+  inertiaRotationDamping: 6
+  inertiaArcCoupling: 0.3
+  inertiaAimMultiplier: 0.3
