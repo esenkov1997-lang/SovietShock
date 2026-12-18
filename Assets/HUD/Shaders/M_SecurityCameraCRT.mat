@@ -98,23 +98,23 @@ Material:
     - _DstBlend: 0
     - _DstBlendAlpha: 0
     - _EnvironmentReflections: 1
-    - _Flicker: 0.05
+    - _Flicker: 0.052
     - _FlickerSpeed: 30
     - _GlossMapScale: 0
     - _Glossiness: 0
     - _GlossyReflections: 0
     - _Metallic: 0
-    - _Noise: 0.1
+    - _Noise: 0
     - _NoiseFps: 30
     - _OcclusionStrength: 1
     - _Parallax: 0.005
     - _QueueOffset: 0
     - _ReceiveShadows: 1
-    - _RollBarIntensity: 0.08
+    - _RollBarIntensity: 0
     - _RollBarSpeed: 0.12
     - _RollBarWidth: 0.177
-    - _ScanlineCount: 300
-    - _ScanlineIntensity: 0.6
+    - _ScanlineCount: 600
+    - _ScanlineIntensity: 0.759
     - _ScanlineSpeed: 0.02
     - _Smoothness: 0.5
     - _SmoothnessTextureChannel: 0
@@ -128,14 +128,14 @@ Material:
     - _StencilWriteMask: 255
     - _Surface: 0
     - _UseUIAlphaClip: 0
-    - _Vignette: 0.5
+    - _Vignette: 0.324
     - _WorkflowMode: 1
     - _ZWrite: 1
     m_Colors:
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
     - _Color: {r: 1, g: 1, b: 1, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
-    - _NoiseColor: {r: 0.69855815, g: 0.85632807, b: 0.8867924, a: 1}
+    - _NoiseColor: {r: 0.4811321, g: 0.4811321, b: 0.4811321, a: 1}
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

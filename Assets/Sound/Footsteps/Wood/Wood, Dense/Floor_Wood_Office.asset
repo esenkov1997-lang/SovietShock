@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 816a21c0b402bd4448b269c1466b2ba1, type: 3}
+  m_Name: Floor_Wood_Office
+  m_EditorClassIdentifier: 
+  FootstepClips:
+  - {fileID: 8300000, guid: e876c22279c9a46e3bb56fd53a769b88, type: 3}
+  - {fileID: 8300000, guid: 421a712292a184d818c7c29755c45400, type: 3}
+  - {fileID: 8300000, guid: da733b5076b2f4bdda5fa4e3bcadd845, type: 3}
+  - {fileID: 8300000, guid: b6df16fa5f32b480daa7aea651951f7e, type: 3}
+  - {fileID: 8300000, guid: 84d9bc387ba2243cb9f0cab93d5ebf11, type: 3}
+  - {fileID: 8300000, guid: c4564519cdd7d4a39bd23d782c1358c3, type: 3}
+  - {fileID: 8300000, guid: 29772f71982404c5b978615ee45379dc, type: 3}
+  - {fileID: 8300000, guid: cd8b4b81c50a244fca52eb5ec6168703, type: 3}
+  FootstepPitchRange: {x: 0.95, y: 1.05}
+  FootstepVolume: 0.2
+  LandingClips:
+  - {fileID: 8300000, guid: e477c4d457aaf4c43a94987d675afc77, type: 3}
+  - {fileID: 8300000, guid: 145b7bf5ebd594c579c2280832c845da, type: 3}
+  - {fileID: 8300000, guid: db9591ea14d71419da52035cc59a54cd, type: 3}
+  - {fileID: 8300000, guid: 6b097a229862b4531b010d9f771a3cb5, type: 3}
+  - {fileID: 8300000, guid: 2ecda53c059924f40bd86bac11ab13d5, type: 3}
+  - {fileID: 8300000, guid: 6bae6c34fda264a6bb61cf50fbd5fc2e, type: 3}
+  - {fileID: 8300000, guid: 340aad799d3984815a19d48fcd08b8ec, type: 3}
+  - {fileID: 8300000, guid: f12d1cd6680054a94a156533a6202cfe, type: 3}
+  LandingPitchRange: {x: 0.95, y: 1.05}
+  LandingVolume: 1
+  LightImpactClips: []
+  MediumImpactClips: []
+  HeavyImpactClips: []
+  ImpactMinSpeed: 0.8
+  ImpactMediumSpeed: 3
+  ImpactHeavySpeed: 7
+  ImpactPitchRange: {x: 0.9, y: 1.1}
+  ImpactVolume: 1
+  BulletHitClips: []
+  MeleeHitClips: []
+  HitPitchRange: {x: 0.9, y: 1.1}
+  HitVolume: 1
+  BreakClips: []
+  BreakPitchRange: {x: 0.9, y: 1.1}
+  BreakVolume: 1

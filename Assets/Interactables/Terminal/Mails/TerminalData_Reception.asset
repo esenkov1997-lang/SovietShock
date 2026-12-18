@@ -111,6 +111,26 @@ MonoBehaviour:
         m_FallbackState: 0
         m_WaitForCompletion: 0
         m_LocalVariables: []
+    - isOutgoing: 1
+      author:
+        m_TableReference:
+          m_TableCollectionName: GUID:6b55c8acccb79b240bf56ede783a28ec
+        m_TableEntryReference:
+          m_KeyId: 1064842895360
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      time: 09.24
+      body:
+        m_TableReference:
+          m_TableCollectionName: GUID:682a414f4af00174e82f2a0a7e8d0afd
+        m_TableEntryReference:
+          m_KeyId: 24689740201926656
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
   references:
     version: 2
     RefIds: []

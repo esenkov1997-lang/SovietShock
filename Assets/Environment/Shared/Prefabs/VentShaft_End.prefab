@@ -52,6 +52,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: VentShaft_End
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 0e4bba452d5a34642b5dc06cbe4645b1, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

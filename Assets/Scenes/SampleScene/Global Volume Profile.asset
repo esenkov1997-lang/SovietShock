@@ -18,16 +18,16 @@ MonoBehaviour:
     m_Value: 0.1
   contrast:
     m_OverrideState: 1
-    m_Value: 44
+    m_Value: 10
   colorFilter:
-    m_OverrideState: 1
-    m_Value: {r: 0.8915094, g: 1, b: 0.9442964, a: 1}
+    m_OverrideState: 0
+    m_Value: {r: 0.9386792, g: 0.97339237, b: 1, a: 1}
   hueShift:
     m_OverrideState: 0
     m_Value: 22
   saturation:
     m_OverrideState: 0
-    m_Value: -28.5
+    m_Value: -1.6
 --- !u!114 &-7105388082781592791
 MonoBehaviour:
   m_ObjectHideFlags: 3
@@ -141,6 +141,7 @@ MonoBehaviour:
   - {fileID: -3088252205770419037}
   - {fileID: 1261429072923208251}
   - {fileID: -8401375987235611355}
+  - {fileID: 2869231618225901368}
 --- !u!114 &1261429072923208251
 MonoBehaviour:
   m_ObjectHideFlags: 3
@@ -156,7 +157,7 @@ MonoBehaviour:
   active: 1
   mode:
     m_OverrideState: 1
-    m_Value: 1
+    m_Value: 0
   neutralHDRRangeReductionMode:
     m_OverrideState: 0
     m_Value: 2
@@ -181,6 +182,52 @@ MonoBehaviour:
   maxNits:
     m_OverrideState: 0
     m_Value: 1000
+--- !u!114 &2869231618225901368
+MonoBehaviour:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6bd486065ce11414fa40e631affc4900, type: 3}
+  m_Name: ProbeVolumesOptions
+  m_EditorClassIdentifier: 
+  active: 1
+  normalBias:
+    m_OverrideState: 1
+    m_Value: 0.042
+  viewBias:
+    m_OverrideState: 1
+    m_Value: 0.1
+  scaleBiasWithMinProbeDistance:
+    m_OverrideState: 0
+    m_Value: 0
+  samplingNoise:
+    m_OverrideState: 1
+    m_Value: 0.1
+  animateSamplingNoise:
+    m_OverrideState: 0
+    m_Value: 1
+  leakReductionMode:
+    m_OverrideState: 0
+    m_Value: 2
+  minValidDotProductValue:
+    m_OverrideState: 0
+    m_Value: 0.1
+  occlusionOnlyReflectionNormalization:
+    m_OverrideState: 0
+    m_Value: 1
+  intensityMultiplier:
+    m_OverrideState: 0
+    m_Value: 1
+  skyOcclusionIntensityMultiplier:
+    m_OverrideState: 0
+    m_Value: 1
+  worldOffset:
+    m_OverrideState: 0
+    m_Value: {x: 0, y: 0, z: 0}
 --- !u!114 &6286497014184566844
 MonoBehaviour:
   m_ObjectHideFlags: 3
