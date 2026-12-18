@@ -29,7 +29,7 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _Brightness: 1.77
+    - _Brightness: 1.7
     - _ChromaticAberration: 0
     - _Curvature: 0
     - _EdgeSoftness: 0.05
@@ -47,6 +47,6 @@ Material:
     - _Vignette: 0.194
     m_Colors:
     - _BezelColor: {r: 0, g: 0, b: 0, a: 1}
-    - _Tint: {r: 1, g: 1, b: 1, a: 1}
+    - _Tint: {r: 0.61960787, g: 0.86272264, b: 0.90588236, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

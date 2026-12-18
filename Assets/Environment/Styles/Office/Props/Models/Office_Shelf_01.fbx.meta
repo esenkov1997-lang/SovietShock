@@ -3,7 +3,12 @@ guid: 81a5e124cf81cd546b7d313ad6cf29de
 ModelImporter:
   serializedVersion: 22200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Office_Shelf_01.Mat
+    second: {fileID: 2100000, guid: 5cdb122c521d8e4489706d48065e4680, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
