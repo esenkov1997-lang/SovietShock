@@ -47,6 +47,6 @@ Material:
     - _Vignette: 0.194
     m_Colors:
     - _BezelColor: {r: 0, g: 0, b: 0, a: 1}
-    - _Tint: {r: 0.61960787, g: 0.86272264, b: 0.90588236, a: 1}
+    - _Tint: {r: 0.43867922, g: 0.7734476, b: 1, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

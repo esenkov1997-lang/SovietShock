@@ -29,7 +29,7 @@ MonoBehaviour:
       m_Items:
       - rid: 2100897889538802053
   - m_Id: 290956058624
-    m_Localized: Open door
+    m_Localized: Open
     m_Metadata:
       m_Items: []
   - m_Id: 354256494592
