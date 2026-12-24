@@ -542,7 +542,7 @@ MonoBehaviour:
   LaunchForce: 0.01
   SpreadAngle: 4.3
   RandomTorque: 1
-  FreezeEnabled: 0
+  FreezeEnabled: 1
   FreezeDelay: 3
 --- !u!65 &7407250202498631142
 BoxCollider:
@@ -636,7 +636,7 @@ MonoBehaviour:
   LaunchForce: 0.01
   SpreadAngle: 4.3
   RandomTorque: 1
-  FreezeEnabled: 0
+  FreezeEnabled: 1
   FreezeDelay: 3
 --- !u!64 &6707423860541978816
 MeshCollider:
@@ -709,7 +709,7 @@ MonoBehaviour:
   LaunchForce: 0.01
   SpreadAngle: 4.3
   RandomTorque: 1
-  FreezeEnabled: 0
+  FreezeEnabled: 1
   FreezeDelay: 3
 --- !u!65 &111166441737353831
 BoxCollider:
@@ -803,7 +803,7 @@ MonoBehaviour:
   LaunchForce: 0.01
   SpreadAngle: 4.3
   RandomTorque: 1
-  FreezeEnabled: 0
+  FreezeEnabled: 1
   FreezeDelay: 3
 --- !u!65 &867417121478479202
 BoxCollider:
@@ -897,7 +897,7 @@ MonoBehaviour:
   LaunchForce: 0.01
   SpreadAngle: 4.3
   RandomTorque: 1
-  FreezeEnabled: 0
+  FreezeEnabled: 1
   FreezeDelay: 3
 --- !u!65 &942431405261354031
 BoxCollider:
@@ -991,7 +991,7 @@ MonoBehaviour:
   LaunchForce: 0.01
   SpreadAngle: 4.3
   RandomTorque: 1
-  FreezeEnabled: 0
+  FreezeEnabled: 1
   FreezeDelay: 3
 --- !u!65 &7995170333306075055
 BoxCollider:
@@ -1095,7 +1095,7 @@ MonoBehaviour:
   LaunchForce: 0.01
   SpreadAngle: 4.3
   RandomTorque: 1
-  FreezeEnabled: 0
+  FreezeEnabled: 1
   FreezeDelay: 3
 --- !u!65 &9171997767888936853
 BoxCollider:
