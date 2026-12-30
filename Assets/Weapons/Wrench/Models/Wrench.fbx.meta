@@ -7,6 +7,11 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: Wrench_Mat
+    second: {fileID: 2100000, guid: 8d3ca300d61283b4db5f78b811bcc3b0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: metall
     second: {fileID: 2100000, guid: fa635e68de8b18648bc4eb00c8df59e1, type: 2}
   - first:
