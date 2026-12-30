@@ -27,13 +27,16 @@ namespace Hoses
 		[SerializeField] private HoseAnchor endAnchor = new HoseAnchor();
 
 		[Header("Физика")]
-		[Tooltip("Множитель гравитации проекта. 1 — обычная, 0 — невесомость")]
+		[Tooltip("Вес: множитель гравитации проекта. 1 — обычный, 2 — тяжёлый, провисает сильнее, 0 — невесомость")]
 		[SerializeField] private float gravity = 1f;
 		[Tooltip("Как быстро гаснут колебания. 0 — почти не гаснут, 1–3 — обычный шланг, 10 — как в густой жидкости")]
 		[SerializeField, Min(0f)] private float damping = 2f;
 		[Tooltip("Жёсткость на изгиб. 0 — верёвка, 0.3 — мягкий кабель, 0.5 — резиновый шланг, 1 — почти прут. " +
 			"Одинаково выглядит на шлангах любой длины")]
 		[SerializeField, Range(0f, 1f)] private float bendStiffness = 0.4f;
+		[Tooltip("К какой форме тянет жёсткость. 1 — к форме из модели: чем больше жёсткость, тем точнее шланг её держит. " +
+			"0 — к прямой линии: жёсткий шланг выпрямляется")]
+		[SerializeField, Range(0f, 1f)] private float shapeMemory = 1f;
 		[Tooltip("Дополнительная жёсткость возле креплений: чем больше, тем плавнее шланг выходит из них. " +
 			"Работает, только если больше обычной жёсткости")]
 		[SerializeField, Range(0f, 1f)] private float anchorStiffness = 0.5f;
@@ -274,6 +277,7 @@ namespace Hoses
 			Gravity = Physics.gravity * gravity,
 			Damping = damping,
 			BendStiffness = bendStiffness,
+			ShapeMemory = shapeMemory,
 			AnchorStiffness = anchorStiffness,
 			Iterations = iterations,
 			Inertia = inertia,

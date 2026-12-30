@@ -27,6 +27,7 @@ namespace Hoses
 		public Vector3 Gravity;
 		public float Damping;
 		public float BendStiffness;
+		public float ShapeMemory;
 		public float AnchorStiffness;
 		public int Iterations;
 		public float Inertia;
@@ -80,6 +81,13 @@ namespace Hoses
 		private readonly float[] _along;
 		private readonly Vector3[] _restFromStart;
 		private readonly Vector3[] _restFromEnd;
+		// изгиб исходной формы в каждой точке — в осях начала и в осях конца
+		private readonly Vector3[] _restBendFromStart;
+		private readonly Vector3[] _restBendFromEnd;
+		private readonly Vector3[] _bendTargets;
+		// доворот исходной формы вокруг оси крепления: крепление могли поставить с любым креном
+		private Quaternion _startRoll = Quaternion.identity;
+		private Quaternion _endRoll = Quaternion.identity;
 
 		// Расчёт идёт относительно _origin рядом со шлангом: вдали от нуля сцены точности float не хватает на
 		// миллиметровые шаги, и шланг дрожал бы. Наружу (Points, Start, End) отдаются мировые координаты
@@ -131,6 +139,9 @@ namespace Hoses
 			_along = new float[_count];
 			_restFromStart = new Vector3[_count];
 			_restFromEnd = new Vector3[_count];
+			_restBendFromStart = new Vector3[_count];
+			_restBendFromEnd = new Vector3[_count];
+			_bendTargets = new Vector3[_count];
 			_worldPoints = (Vector3[])restPoints.Clone();
 			_points = (Vector3[])restPoints.Clone();
 			_previous = (Vector3[])restPoints.Clone();
@@ -167,6 +178,11 @@ namespace Hoses
 				_restFromStart[i] = fromStart * (restPoints[i] - restStart.Position);
 				_restFromEnd[i] = fromEnd * (restPoints[i] - restEnd.Position);
 			}
+			for (int i = 1; i < _count - 1; i++)
+			{
+				_restBendFromStart[i] = GetBend(_restFromStart, i);
+				_restBendFromEnd[i] = GetBend(_restFromEnd, i);
+			}
 		}
 
 		public bool IsPinned(int index) => _pinned[index];
@@ -185,15 +201,24 @@ namespace Hoses
 			_hasEnd = hasEnd;
 			UpdatePinned();
 
+			_startRoll = Quaternion.identity;
+			_endRoll = Quaternion.identity;
+			if (hasEnd)
+			{
+				Vector3 between = end.Position - start.Position;
+				_startRoll = FitRoll(_restFromStart[_count - 1], Quaternion.Inverse(start.Rotation) * between);
+				_endRoll = FitRoll(_restFromEnd[0], Quaternion.Inverse(end.Rotation) * -between);
+			}
+
 			// крошечный изгиб вниз и чуть вбок: идеально прямой сжатый шланг иначе не знает, в какую сторону согнуться
 			Vector3 bowDirection = settings.Gravity.normalized + start.Rotation * new Vector3(0.3f, 0.1f, 0f);
 
 			for (int i = 0; i < _count; i++)
 			{
-				Vector3 point = start.Position + start.Rotation * _restFromStart[i];
+				Vector3 point = start.Position + start.Rotation * (_startRoll * _restFromStart[i]);
 				if (hasEnd)
 				{
-					Vector3 fromEnd = end.Position + end.Rotation * _restFromEnd[i];
+					Vector3 fromEnd = end.Position + end.Rotation * (_endRoll * _restFromEnd[i]);
 					point = Vector3.Lerp(point, fromEnd, Mathf.SmoothStep(0f, 1f, _along[i]));
 				}
 				float bow = Mathf.Sin(_along[i] * Mathf.PI) * Length * 0.005f;
@@ -320,6 +345,7 @@ namespace Hoses
 			if (settings.Collisions) _collision.FindContacts(_previous, _points, _skipContacts, _origin, settings);
 
 			for (int i = 0; i < _count; i++) _bendForce[i] = Vector3.zero;
+			UpdateBendTargets(settings.ShapeMemory);
 			for (int iteration = 0; iteration < settings.Iterations; iteration++)
 			{
 				// направление прохода по изгибу чередуется, чтобы ошибка не копилась у одного конца.
@@ -441,7 +467,8 @@ namespace Hoses
 			return maxError;
 		}
 
-		// Изгиб (XPBD): каждая точка стремится на прямую между соседями. Жёсткость задана в физических единицах,
+		// Изгиб (XPBD): каждая точка стремится занять относительно соседей то же место, что в исходной форме (при
+		// ShapeMemory = 0 — встать на прямую между ними). Жёсткость задана в физических единицах,
 		// поэтому не меняется от числа итераций и длины подшага
 		private void SolveBending(float h, bool forward)
 		{
@@ -450,9 +477,7 @@ namespace Hoses
 				int i = forward ? n : _count - 1 - n;
 				if (_bendCompliance[i] <= 0f) continue;
 
-				float before = _lengths[i - 1];
-				float after = _lengths[i];
-				float gradientA = after / (before + after);
+				float gradientA = GetBendWeight(i);
 				float gradientB = 1f - gradientA;
 
 				float weightA = _pinned[i - 1] ? 0f : 1f;
@@ -461,7 +486,7 @@ namespace Hoses
 				float sum = weight + weightA * gradientA * gradientA + weightB * gradientB * gradientB;
 				if (sum == 0f) continue;
 
-				Vector3 bend = _points[i] - (_points[i - 1] * gradientA + _points[i + 1] * gradientB);
+				Vector3 bend = GetBend(_points, i) - _bendTargets[i];
 				float compliance = _bendCompliance[i] / (h * h);
 				// усилие — вектор: направление изгиба между итерациями может перевернуться
 				Vector3 correction = -(bend + compliance * _bendForce[i]) / (sum + compliance);
@@ -531,6 +556,43 @@ namespace Hoses
 
 			_shownStart = ToWorld(start);
 			_shownEnd = ToWorld(end);
+		}
+
+		// ---------- Исходная форма ----------
+
+		// доля предыдущей точки на прямой между соседями (отрезки могут быть разной длины)
+		private float GetBendWeight(int index) => _lengths[index] / (_lengths[index - 1] + _lengths[index]);
+
+		// насколько точка отклонена от прямой между соседями
+		private Vector3 GetBend(Vector3[] points, int index)
+		{
+			float weight = GetBendWeight(index);
+			return points[index] - (points[index - 1] * weight + points[index + 1] * (1f - weight));
+		}
+
+		// Какой изгиб держит жёсткость. Исходная форма привязана к креплениям, а не к самому шлангу: у начала она
+		// поворачивается вместе с началом, у конца — с концом. Поэтому силы не гоняются за шлангом и не раскачивают его
+		private void UpdateBendTargets(float shapeMemory)
+		{
+			Quaternion byStart = _start.Rotation * _startRoll;
+			Quaternion byEnd = _end.Rotation * _endRoll;
+			for (int i = 1; i < _count - 1; i++)
+			{
+				Vector3 target = byStart * _restBendFromStart[i];
+				if (_hasEnd) target = Vector3.Lerp(target, byEnd * _restBendFromEnd[i], _along[i]);
+				_bendTargets[i] = target * shapeMemory;
+			}
+		}
+
+		// Доворот вокруг оси Z, при котором исходная форма смотрит на другое крепление. Оба направления — в осях крепления
+		private Quaternion FitRoll(Vector3 restDirection, Vector3 direction)
+		{
+			restDirection.z = 0f;
+			direction.z = 0f;
+			// другой конец почти на оси — по нему крен не определить
+			float min = Length * 0.05f;
+			if (restDirection.magnitude < min || direction.magnitude < min) return Quaternion.identity;
+			return Quaternion.AngleAxis(Vector3.SignedAngle(restDirection, direction, Vector3.forward), Vector3.forward);
 		}
 
 		// ---------- Подготовка ----------
